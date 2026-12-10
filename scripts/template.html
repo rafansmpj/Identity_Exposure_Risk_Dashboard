@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#44494B;--card:#383D3F;--card2:#313537;--line:#555B5E;--ink:#F2F4F5;--mute:#B4BABD;--acc:#E7FF00;
+--blue:#4EA5FF;--green:#71FFC6;--purple:#BB8FF2;--orange:#FF8837;--red:#FF4B4B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",Inter,system-ui,-apple-system,sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:24px 28px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid var(--acc);padding-bottom:14px;margin-bottom:22px}
+h1{margin:0;font-size:24px;letter-spacing:.2px}
+h1 span{color:var(--acc)}
+.sub{color:var(--mute);font-size:12.5px;margin-top:4px}
+.badges{display:flex;gap:8px;align-items:center}
+.badge{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:11.5px;color:var(--mute)}
+.lang button{background:transparent;border:1px solid var(--line);color:var(--mute);padding:4px 10px;cursor:pointer;font-weight:600}
+.lang button.on{background:var(--acc);color:#1f2224;border-color:var(--acc)}
+.lang button:first-child{border-radius:6px 0 0 6px}.lang button:last-child{border-radius:0 6px 6px 0}
+h2{font-size:15px;margin:30px 0 4px;text-transform:uppercase;letter-spacing:1px;color:var(--acc)}
+.h2sub{color:var(--mute);font-size:12.5px;margin:0 0 12px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(6,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:28px;font-weight:700;line-height:1.1}
+.kpi .l{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.kpi .d{font-size:12px;margin-top:6px;color:var(--mute)}
+.up{color:var(--red)}.down{color:var(--green)}
+.sevbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:10px;background:var(--card2)}
+.sevlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.cats{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.cat{border-top:4px solid var(--c)}
+.cat h3{margin:0 0 4px;font-size:15px}
+.cat .n{font-size:24px;font-weight:700}
+.cat .meta{color:var(--mute);font-size:12px}
+.cat p{margin:8px 0;font-size:12.5px;color:#D6DADC}
+.cat ul{margin:6px 0 0;padding:0;list-style:none}
+.cat li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.cat li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--acc);font-size:12.5px}
+details div{font-size:12.5px;color:#D6DADC;margin-top:6px}
+.tier0{border:1px solid var(--red);background:linear-gradient(180deg,rgba(255,75,75,.10),var(--card) 60%)}
+.tier0 .row{display:grid;grid-template-columns:1fr auto auto;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line);align-items:center}
+.pill{border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;color:#1f2224;white-space:nowrap}
+.s-CRITICAL{background:var(--red)}.s-HIGH{background:var(--orange)}.s-MEDIUM{background:var(--acc)}.s-LOW{background:var(--blue)}.s-INFO{background:#9AA0A3}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mute);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;padding:8px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid #4a5053;vertical-align:top}
+tr:hover td{background:rgba(231,255,0,.04)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:var(--c,var(--acc));min-width:2px}
+.tools{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+input,select{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:6px 10px;font:inherit}
+.two{grid-template-columns:1.25fr 1fr}
+.qw{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.qw .i{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#1f2224;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12.5px}
+.qw .t{font-weight:600}.qw .m{color:var(--mute);font-size:12px}
+.flag{color:var(--green);font-size:11.5px;font-weight:600}
+.note{color:var(--mute);font-size:12.5px}
+.warn{border-left:3px solid var(--orange);padding:8px 12px;background:rgba(255,136,55,.08);border-radius:4px;font-size:12.5px;margin-top:10px}
+.wk{cursor:pointer;border-radius:4px}
+.cat li.wk{display:block;padding:6px 4px}
+.cat li.wk .wn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat li.wk .wm{display:flex;gap:10px;align-items:center;font-size:11.5px;color:var(--mute);margin:3px 0 0 14px}
+.cat li.wk .wm .num{color:var(--ink);font-weight:600}
+.cat li.wk .wm span{overflow:visible;text-overflow:clip;white-space:nowrap}
+.cat li.wk .wm .gr span{min-width:0}
+.cat li.wk .rbar{display:block;margin:4px 0 0 14px}
+.cat li.wk.more{display:none}.cat.all li.wk.more{display:block}
+.gr{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gr b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;color:#1f2224;font-size:11px;font-weight:800}
+.g-A b{background:var(--red)}.g-B b{background:var(--orange)}.g-C b{background:var(--acc)}.g-D b{background:#9AA0A3}
+.gr span{color:var(--mute);min-width:40px;text-align:right}
+.rbar{height:3px;border-radius:2px;background:var(--c);opacity:.85}
+.catrisk{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:12px;color:var(--mute)}
+.catrisk .rk{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--ink);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:12px}
+.legend code{color:var(--acc);font-size:12px}
+.wk:hover{background:rgba(231,255,0,.07)}
+.wk.sel{background:rgba(231,255,0,.13);outline:1px solid var(--acc)}
+.wk .go{color:var(--acc);margin-left:4px;font-size:11px;opacity:0;transition:.15s}
+.wk:hover .go,.wk.sel .go{opacity:1}
+.cat li.more{display:none}.cat.all li.more{display:flex}
+.lnk{background:none;border:0;color:var(--acc);cursor:pointer;font:inherit;font-size:12.5px;padding:6px 0 0}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.btn{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit;font-size:12.5px;white-space:nowrap}
+.btn:hover{border-color:var(--acc)}.btn.on{background:var(--acc);color:#1f2224;border-color:var(--acc);font-weight:600}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+#dr{position:fixed;top:0;right:0;height:100vh;width:min(880px,96vw);background:#2F3335;border-left:2px solid var(--acc);
+ transform:translateX(102%);transition:transform .22s ease;z-index:50;display:flex;flex-direction:column;box-shadow:-12px 0 30px rgba(0,0,0,.35)}
+body.dopen #dr{transform:none}body.dopen #ov{opacity:1;pointer-events:auto}
+#dr .dh{padding:18px 22px 14px;border-bottom:1px solid var(--line)}
+#dr .dh h3{margin:6px 0 8px;font-size:18px;line-height:1.3}
+#dr .db{padding:16px 22px 28px;overflow:auto;flex:1}
+#dr .x{float:right}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 14px}
+.mini>div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.mini b{display:block;font-size:19px}.mini span{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12.5px;color:#D6DADC}
+.box h4{margin:0 0 5px;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11.5px;color:var(--ink);background:var(--card2);cursor:pointer}
+.chip:hover{border-color:var(--acc)}
+.chip.st{cursor:default}
+tr.idr{cursor:pointer}tr.idx td{background:var(--card2);padding:6px 10px 10px}
+.st-RESURFACED{color:var(--orange);font-weight:600}
+.sp{display:inline-block;border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+.sp-ACTIVE{background:rgba(255,136,55,.18);color:var(--orange);border:1px solid rgba(255,136,55,.5)}
+.sp-RESURFACED{background:rgba(255,75,75,.18);color:var(--red);border:1px solid rgba(255,75,75,.55)}
+.sp-FIXED{background:rgba(113,255,198,.15);color:var(--green);border:1px solid rgba(113,255,198,.5)}
+.fl{font-size:10px;font-weight:700;margin-left:4px;color:var(--acc)}.fl-unchecked{color:var(--mute);font-weight:500}
+tr.isfixed td{opacity:.72}
+.dt{font-size:12px;color:#D6DADC;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stf{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.stf .chip.on{border-color:var(--acc);color:var(--acc)}
+footer{margin-top:34px;color:var(--mute);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+footer li{margin:3px 0}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#111}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1><span>Identity Exposure</span> <b data-i="title"></b></h1>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="badges">
+    <span class="badge" data-i="readonly"></span>
+    <div class="lang"><button id="b-en" onclick="setLang('en')">EN</button><button id="b-pt" onclick="setLang('pt')">PT</button></div>
+  </div>
+</header>
+
+<section class="grid kpis" id="kpis"></section>
+<div class="card" style="margin-top:14px">
+  <div class="note" data-i="sevmix"></div>
+  <div class="sevbar" id="sevbar"></div>
+  <div class="sevlegend" id="sevlegend"></div>
+</div>
+<div id="warns"></div>
+
+<h2 data-i="t0h"></h2><p class="h2sub" data-i="t0s"></p>
+<div id="tier0"></div>
+
+<div class="sechead"><div><h2 data-i="cath"></h2><p class="h2sub"><span data-i="cats"></span> <b style="color:var(--acc)" data-i="clickhint"></b></p></div><div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn" id="b-exp" onclick="toggleAllCards()"></button><button class="btn" id="b-det" onclick="toggleDrawer()"></button></div></div>
+<div class="legend" id="legend"></div>
+<section class="grid cats" id="cats"></section>
+
+<section class="grid two" style="margin-top:8px">
+  <div>
+    <h2 data-i="qwh"></h2><p class="h2sub" data-i="qws"></p>
+    <div class="card" id="qw"></div>
+  </div>
+  <div>
+    <h2 data-i="idh"></h2><p class="h2sub" data-i="ids"></p>
+    <div class="card"><table id="idt"></table></div>
+  </div>
+</section>
+
+<h2 data-i="trh"></h2><p class="h2sub" data-i="trs"></p>
+<div class="card" id="trend"></div>
+
+<h2 data-i="wh"></h2><p class="h2sub" data-i="ws"></p>
+<div class="card">
+  <div class="tools">
+    <input id="q" oninput="drawTable()" data-ph="search" style="flex:1;min-width:220px">
+    <select id="fc" onchange="drawTable()"></select>
+    <select id="fs" onchange="drawTable()"></select>
+  </div>
+  <table id="wt"></table>
+  <div id="closed"></div>
+</div>
+
+<div id="ov" onclick="closeDrawer()"></div>
+<aside id="dr" aria-hidden="true">
+  <div class="dh"><button class="btn x" onclick="closeDrawer()" data-i="hide"></button><div id="dmeta"></div><h3 id="dname"></h3><div id="dpills"></div></div>
+  <div class="db" id="dbody"></div>
+</aside>
+<footer>
+  <b data-i="mh"></b>
+  <ul id="method"></ul>
+</footer>
+</div>
+
+<script>
+const D = __DATA__;
+let L = "__LANG__";
+const T = {
+ en:{title:"Risk Dashboard",readonly:"Read-only · Tenable One MCP",sevmix:"Open findings by severity",
+  k_open:"Open findings",k_types:"Weakness types",k_ch:"Critical + High",k_fixed:"Fixed findings",k_ids:"Identity assets",k_acr:"Identities ACR ≥ 9",
+  vsprev:"vs previous run",first:"first run: baseline",fixrate:"fix rate",
+  t0h:"1 · Tier 0 / control plane",t0s:"Weaknesses on the objects that govern the domain or tenant. Fix these first, whatever the count.",
+  t0none:"No Tier 0 weaknesses found in this run.",objects:"objects",
+  cath:"2 · Attack-technique groups",cats:"Every weakness type mapped to how an attacker uses it. Groups and weaknesses are ranked by weighted risk.",
+  findings:"findings",types:"types",chg:"Critical+High",how:"How to fix",
+  qwh:"3 · Quick wins",qws:"Highest risk closed per unit of effort. One setting, script or policy often closes a whole line.",
+  eff:["","Low effort","Medium effort","High effort"],conc:"few objects: fix once, close many",
+  idh:"4 · Top risky identities",ids:"Highest AES among identity-class assets (person and account records merged).",
+  name:"Name",cls:"Records",aes:"AES",acr:"ACR",
+  trh:"5 · Trend",trs:"Built from the snapshot ledger. Each run of the skill adds a point.",
+  trone:"Only one run so far. Keep identity_exposure_ledger.json and give it to the next run to see new vs. fixed over time.",
+  open:"Open",fixed:"Fixed",
+  wh:"6 · Full weakness inventory",ws:"Exact count per weakness type (exclusion-chain method). Δ compares with the previous run.",
+  search:"Search weakness…",allc:"All categories",alls:"All severities",
+  w_name:"Weakness",w_cat:"Group",w_sev:"Severity",w_cnt:"Findings",w_d:"Δ",w_eff:"Effort",w_new:"new",
+  closedh:"Closed since previous run",
+  hide:"Hide details ✕",showd:"Show details",hided:"Hide details",expall:"Show all weaknesses",colall:"Show top 4 only",
+  showall:"Show all",showless:"Show less",clickhint:"Click any weakness to see the identities that have it.",
+  d_find:"Findings",d_ids:"Open identities (sample)",d_acr:"ACR ≥ 9",d_aes:"Max / avg AES",d_res:"Resurfaced",
+  d_why:"Why it matters",d_fix:"How to fix",d_cls:"Affected object types",d_list:"Affected identities",
+  d_sample:"Showing {s} sampled findings of {t}. Counts above the table are exact; identity stats come from the sample.",
+  d_all:"All {t} findings listed.",d_none:"Affected identities were not collected for this weakness in this run (collection step G).",
+  d_other:"Other weaknesses", d_otherh:"Other weaknesses this identity has (within collected samples) — click to open",
+  d_state:"State",d_csv:"Export CSV",d_filter:"Filter identities…",d_conc:"Concentrated: this weakness sits on very few objects, so one fix closes many findings.",
+  d_prev:"Previous run",d_noneo:"none in samples",
+  lg_f:"Weighted risk = findings × severity weight",lg_w:"(Critical 10 · High 7 · Medium 4 · Low 1)",
+  lg_g:"Grade by share of total risk:",lg_A:"A = top 50%",lg_B:"B = next 30%",lg_C:"C = next 15%",lg_D:"D = last 5%",
+  grisk:"Group risk",ofTotal:"of total",rankof:"rank",d_risk:"Weighted risk",d_grade:"Grade",w_risk:"Risk",
+  tip:"{c} findings × {w} ({s}) = {r} · {p}% of total weighted risk · rank #{k} · grade {g}",
+  d_status:"Status",d_first:"First seen",d_last:"Last seen",d_all_st:"All",d_fixedn:"Fixed (tracked)",
+  fl_new:"NEW",fl_fixed:"since last run",fl_unchecked:"not re-checked",
+  d_seen_note:"Status = current Tenable state of each finding, re-checked by finding ID on every run. First / Last seen = first and last run of this dashboard that saw the finding open (tracked in the ledger by finding ID; the MCP does not expose Tenable's own first/last-seen dates).",
+  d_baseline:"Baseline run: every finding starts with First seen = Last seen = today. Dates and status changes build up from the next run.",
+  d_open_days:"open for {d} days (tracked)",
+  mh:"Method & limits",
+  m:["Source: Tenable One inventory, product = TENABLE:IE, state ≠ FIXED, via the Tenable MCP (read-only).",
+     "Counts are exact per weakness name: each name was excluded in turn and the drop in the total was recorded.",
+     "Some weaknesses produce one finding per member on a single domain object. These are flagged 'few objects' and weighted as a single fix.",
+     "The MCP ignores date filters, so the trend comes only from saved snapshots, not from first-seen dates.",
+     "The MCP returns no attack-path counts for identity assets, so path-to-Domain-Admin is not shown here; use the Identity Exposure console for it.",
+     "Group mapping uses keyword rules in references/catalog.json; anything unmatched falls into 'Other configuration'."],
+  chainwarn:"The weakness inventory stopped early. Part of the total is shown as 'not inventoried'.",
+  fixwarn:"Almost no Identity Exposure findings are in FIXED state. Either remediation is not happening, or fixes made in AD/Entra are not being re-evaluated. Check this before reporting progress."},
+ pt:{title:"Dashboard de Risco",readonly:"Somente leitura · Tenable One MCP",sevmix:"Findings abertos por severidade",
+  k_open:"Findings abertos",k_types:"Tipos de weakness",k_ch:"Critical + High",k_fixed:"Findings corrigidos",k_ids:"Ativos de identidade",k_acr:"Identidades ACR ≥ 9",
+  vsprev:"vs execução anterior",first:"primeira execução: baseline",fixrate:"taxa de correção",
+  t0h:"1 · Tier 0 / plano de controle",t0s:"Weaknesses nos objetos que governam o domínio ou tenant. Corrigir primeiro, independentemente do volume.",
+  t0none:"Nenhuma weakness Tier 0 nesta execução.",objects:"objetos",
+  cath:"2 · Grupos por técnica de ataque",cats:"Cada tipo de weakness mapeado para como o atacante o usa. Grupos e weaknesses ordenados por risco ponderado.",
+  findings:"findings",types:"tipos",chg:"Critical+High",how:"Como corrigir",
+  qwh:"3 · Quick wins",qws:"Maior risco eliminado por unidade de esforço. Uma configuração, script ou política costuma fechar uma linha inteira.",
+  eff:["","Esforço baixo","Esforço médio","Esforço alto"],conc:"poucos objetos: corrige uma vez, fecha muitos",
+  idh:"4 · Identidades de maior risco",ids:"Maior AES entre ativos de identidade (registros de pessoa e conta unificados).",
+  name:"Nome",cls:"Registros",aes:"AES",acr:"ACR",
+  trh:"5 · Tendência",trs:"Construída a partir do ledger de snapshots. Cada execução da skill adiciona um ponto.",
+  trone:"Apenas uma execução até agora. Guarde o identity_exposure_ledger.json e entregue na próxima execução para ver novos vs. corrigidos ao longo do tempo.",
+  open:"Abertos",fixed:"Corrigidos",
+  wh:"6 · Inventário completo de weaknesses",ws:"Contagem exata por tipo de weakness (método de cadeia de exclusão). Δ compara com a execução anterior.",
+  search:"Buscar weakness…",allc:"Todos os grupos",alls:"Todas as severidades",
+  w_name:"Weakness",w_cat:"Grupo",w_sev:"Severidade",w_cnt:"Findings",w_d:"Δ",w_eff:"Esforço",w_new:"novo",
+  closedh:"Fechadas desde a execução anterior",
+  hide:"Ocultar detalhes ✕",showd:"Mostrar detalhes",hided:"Ocultar detalhes",expall:"Mostrar todas as weaknesses",colall:"Mostrar só as 4 principais",
+  showall:"Mostrar todas",showless:"Mostrar menos",clickhint:"Clique em qualquer weakness para ver as identidades afetadas.",
+  d_find:"Findings",d_ids:"Identidades abertas (amostra)",d_acr:"ACR ≥ 9",d_aes:"AES máx / médio",d_res:"Resurfaced",
+  d_why:"Por que importa",d_fix:"Como corrigir",d_cls:"Tipos de objeto afetados",d_list:"Identidades afetadas",
+  d_sample:"Exibindo {s} findings amostrados de {t}. Os totais acima da tabela são exatos; as estatísticas de identidade vêm da amostra.",
+  d_all:"Todos os {t} findings listados.",d_none:"As identidades afetadas não foram coletadas para esta weakness nesta execução (etapa G da coleta).",
+  d_other:"Outras weaknesses", d_otherh:"Outras weaknesses desta identidade (dentro das amostras coletadas) — clique para abrir",
+  d_state:"Estado",d_csv:"Exportar CSV",d_filter:"Filtrar identidades…",d_conc:"Concentrada: esta weakness está em pouquíssimos objetos, então uma correção fecha muitos findings.",
+  d_prev:"Execução anterior",d_noneo:"nenhuma nas amostras",
+  lg_f:"Risco ponderado = findings × peso da severidade",lg_w:"(Critical 10 · High 7 · Medium 4 · Low 1)",
+  lg_g:"Nota pela participação no risco total:",lg_A:"A = primeiros 50%",lg_B:"B = próximos 30%",lg_C:"C = próximos 15%",lg_D:"D = últimos 5%",
+  grisk:"Risco do grupo",ofTotal:"do total",rankof:"posição",d_risk:"Risco ponderado",d_grade:"Nota",w_risk:"Risco",
+  tip:"{c} findings × {w} ({s}) = {r} · {p}% do risco ponderado total · posição #{k} · nota {g}",
+  d_status:"Status",d_first:"Primeira vez",d_last:"Última vez",d_all_st:"Todos",d_fixedn:"Corrigidos (rastreados)",
+  fl_new:"NOVO",fl_fixed:"nesta execução",fl_unchecked:"não reverificado",
+  d_seen_note:"Status = estado atual do finding no Tenable, reverificado pelo finding ID a cada execução. Primeira / Última vez = primeira e última execução deste dashboard que viu o finding aberto (rastreado no ledger pelo finding ID; o MCP não expõe as datas de first/last seen do próprio Tenable).",
+  d_baseline:"Execução baseline: todo finding começa com Primeira vez = Última vez = hoje. Datas e mudanças de status se formam a partir da próxima execução.",
+  d_open_days:"aberto há {d} dias (rastreado)",
+  mh:"Método e limitações",
+  m:["Fonte: inventário Tenable One, product = TENABLE:IE, state ≠ FIXED, via Tenable MCP (somente leitura).",
+     "As contagens são exatas por nome de weakness: cada nome foi excluído em sequência e a queda do total foi registrada.",
+     "Algumas weaknesses geram um finding por membro em um único objeto de domínio. Elas aparecem como 'poucos objetos' e são ponderadas como uma única correção.",
+     "O MCP ignora filtros de data, então a tendência vem apenas dos snapshots salvos, não das datas de first seen.",
+     "O MCP não retorna contagem de attack paths para ativos de identidade, então o caminho até Domain Admin não aparece aqui; use o console do Identity Exposure.",
+     "O mapeamento de grupos usa regras de palavras-chave em references/catalog.json; o que não casar vai para 'Outras configurações'."],
+  chainwarn:"O inventário de weaknesses parou antes do fim. Parte do total aparece como 'não inventariado'.",
+  fixwarn:"Quase nenhum finding de Identity Exposure está em FIXED. Ou a remediação não está acontecendo, ou as correções feitas no AD/Entra não estão sendo reavaliadas. Verifique antes de reportar progresso."}
+};
+const SEVC={CRITICAL:"var(--red)",HIGH:"var(--orange)",MEDIUM:"var(--acc)",LOW:"var(--blue)",INFO:"#9AA0A3"};
+const fmt=n=>n==null?"–":Number(n).toLocaleString(L==="pt"?"pt-BR":"en-US");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const t=k=>T[L][k];
+const cl=id=>(D.cat_labels[id]||{})[L]||id;
+let sortKey="risk",sortDir=-1;
+
+function delta(cur,prev,goodDown=true){
+  if(prev==null) return `<div class="d">${t("first")}</div>`;
+  const d=cur-prev; if(d===0) return `<div class="d">= ${t("vsprev")}</div>`;
+  const bad=goodDown? d>0 : d<0;
+  return `<div class="d"><span class="${bad?'up':'down'}">${d>0?'▲':'▼'} ${fmt(Math.abs(d))}</span> ${t("vsprev")}</div>`;
+}
+function drawKpis(){
+  const k=D.kpis;
+  const cls=Object.entries(k.classes||{}).map(([a,b])=>`${a.toLowerCase()} ${fmt(b)}`).join(" · ");
+  document.getElementById("kpis").innerHTML=[
+    ["k_open",fmt(k.open_total),delta(k.open_total,k.prev_open)],
+    ["k_ch",fmt(k.crit_high),delta(k.crit_high,k.prev_crit_high)],
+    ["k_types",fmt(k.types),""],
+    ["k_fixed",fmt(k.fixed_total),`<div class="d">${k.fix_rate}% ${t("fixrate")}</div>`],
+    ["k_ids",fmt(k.identity_assets),`<div class="d">${cls}</div>`],
+    ["k_acr",fmt(k.acr9plus),""]
+  ].map(([l,v,d])=>`<div class="card kpi"><div class="l">${t(l)}</div><div class="v">${v}</div>${d}</div>`).join("");
+  const tot=Object.values(D.severity).reduce((a,b)=>a+b,0)||1;
+  document.getElementById("sevbar").innerHTML=Object.entries(D.severity).filter(([s,v])=>v>0)
+    .map(([s,v])=>`<div title="${s} ${fmt(v)}" style="width:${100*v/tot}%;background:${SEVC[s]}"></div>`).join("");
+  document.getElementById("sevlegend").innerHTML=Object.entries(D.severity).filter(([s,v])=>v>0)
+    .map(([s,v])=>`<span><i class="dot" style="background:${SEVC[s]}"></i>${s} ${fmt(v)} (${(100*v/tot).toFixed(1)}%)</span>`).join("");
+  let w="";
+  if(!D.meta.chain_complete) w+=`<div class="warn">${t("chainwarn")}</div>`;
+  if(k.open_total>1000 && k.fix_rate<1) w+=`<div class="warn">${t("fixwarn")}</div>`;
+  document.getElementById("warns").innerHTML=w;
+}
+function drawTier0(){
+  const c=D.categories.find(x=>x.id==="tier0");
+  const el=document.getElementById("tier0");
+  if(!c){el.innerHTML=`<div class="card note">${t("t0none")}</div>`;return;}
+  const items=D.weaknesses.filter(w=>w.category==="tier0");
+  const objs=(D.tier0_objects||[]);
+  el.innerHTML=`<div class="card tier0">${items.map(w=>{
+    const o=objs.filter(x=>x.name===w.name).map(x=>esc(x.asset_name||x.asset_id)).slice(0,6).join(", ");
+    return `<div class="row wk" data-w="${esc(w.name)}" onclick="openDetail(this.dataset.w)"><div><b>${esc(w.name)}</b> <span class="go">▸</span>${o?`<div class="note">${o}</div>`:""}</div>
+      <span class="pill s-${w.severity}">${w.severity}</span><span class="num">${fmt(w.count)}</span></div>`;}).join("")}
+    <details open><summary>${t("how")}</summary><div>${esc(c.fix[L])}</div></details></div>`;
+}
+function drawCats(){
+  const maxRisk=Math.max(...D.categories.map(c=>c.risk),1), maxShare=Math.max(...D.weaknesses.map(w=>w.share||0),1);
+  document.getElementById("cats").innerHTML=D.categories.filter(c=>c.id!=="tier0").map(c=>`
+   <div class="card cat${allOpen?' all':''}" style="--c:${c.color}">
+    <h3>${esc(c.label[L])}</h3>
+    <div class="n">${fmt(c.count)}</div><div class="meta">${t("findings")} · ${c.types} ${t("types")} · ${fmt(c.crit_high)} ${t("chg")}</div>
+    <div class="bar" style="--c:${c.color};width:${Math.max(3,100*c.risk/maxRisk)}%;margin-top:8px"></div>
+    <div class="catrisk"><span class="rk">#${c.rank}</span><span>${t("grisk")}: <b style="color:var(--ink)">${fmt(c.risk)}</b> · ${c.share}% ${t("ofTotal")}</span></div>
+    <p>${esc(c.why[L])}</p>
+    <ul>${c.top.map((x,i)=>`<li class="wk${i>=4?' more':''}${x.name===curW?' sel':''}" data-w="${esc(x.name)}" onclick="openDetail(this.dataset.w)"><div class="wn" title="${esc(x.name+(x.grade?' — '+tipOf(x):''))}"><i class="dot" style="background:${SEVC[x.severity]}"></i>${esc(x.name)}<span class="go">▸</span></div>
+      <div class="wm"><span><span class="num">${fmt(x.count)}</span> ${t("findings")}</span>${gradeChip(x)}<span>${x.grade?`${x.share}% ${t("ofTotal")} · #${x.rank}`:""}</span></div>
+      ${x.share?`<i class="rbar" style="--c:${c.color};width:${Math.max(2,Math.min(100,x.share*100/maxShare))}%"></i>`:""}</li>`).join("")}</ul>
+    ${c.top.length>4?`<button class="lnk" onclick="this.closest('.cat').classList.toggle('all');this.textContent=this.closest('.cat').classList.contains('all')?t('showless'):t('showall')+' ('+${c.top.length}+')'">${t('showall')} (${c.top.length})</button>`:""}
+    <details><summary>${t("how")}</summary><div>${esc(c.fix[L])}</div></details>
+   </div>`).join("");
+}
+function drawQW(){
+  document.getElementById("qw").innerHTML=D.quick_wins.map((q,i)=>`
+   <div class="qw wk" data-w="${esc(q.name)}" onclick="openDetail(this.dataset.w)"><div class="i">${i+1}</div>
+    <div><div class="t">${esc(q.name)}</div>
+     <div class="m"><span class="pill s-${q.severity}">${q.severity}</span> · ${cl(q.category)} · ${T[L].eff[q.effort]}${q.concentrated?` · <span class="flag">${t("conc")}</span>`:""}</div></div>
+    <div class="num"><b>${fmt(q.count)}</b></div></div>`).join("");
+}
+function drawIds(){
+  document.getElementById("idt").innerHTML=`<tr><th>${t("name")}</th><th>${t("cls")}</th><th class="num">${t("aes")}</th><th class="num">${t("acr")}</th></tr>`+
+   D.identities.map(p=>`<tr><td>${esc(p.name)}</td><td class="note">${p.classes.join(" + ").toLowerCase()}</td>
+    <td class="num"><b style="color:${p.aes>=800?'var(--red)':p.aes>=650?'var(--orange)':'var(--ink)'}">${p.aes}</b></td><td class="num">${p.acr}</td></tr>`).join("");
+}
+function drawTrend(){
+  const tr=D.trend, el=document.getElementById("trend");
+  if(tr.length<2){el.innerHTML=`<div class="note">${t("trone")}</div>`;return;}
+  const W=1200,H=220,P=44,max=Math.max(...tr.map(x=>Math.max(x.open,x.fixed)))*1.1||1;
+  const X=i=>P+i*(W-2*P)/(tr.length-1), Y=v=>H-26-(v/max)*(H-50);
+  const line=(k,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${tr.map((d,i)=>`${X(i)},${Y(d[k])}`).join(" ")}"/>`+
+    tr.map((d,i)=>`<circle cx="${X(i)}" cy="${Y(d[k])}" r="4" fill="${c}"><title>${d.run_at.slice(0,10)} ${t(k)} ${fmt(d[k])}</title></circle>`).join("");
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">
+    ${[0,.5,1].map(f=>`<line x1="${P}" x2="${W-P}" y1="${Y(max*f/1.1)}" y2="${Y(max*f/1.1)}" stroke="#555B5E" stroke-dasharray="3 4"/><text x="${P-6}" y="${Y(max*f/1.1)+4}" fill="#B4BABD" font-size="11" text-anchor="end">${fmt(Math.round(max*f/1.1))}</text>`).join("")}
+    ${line("open","#FF8837")}${line("fixed","#71FFC6")}
+    ${tr.map((d,i)=>`<text x="${X(i)}" y="${H-6}" fill="#B4BABD" font-size="11" text-anchor="middle">${d.run_at.slice(0,10)}</text>`).join("")}
+   </svg><div class="sevlegend"><span><i class="dot" style="background:#FF8837"></i>${t("open")}</span><span><i class="dot" style="background:#71FFC6"></i>${t("fixed")}</span></div>`;
+}
+function fillFilters(){
+  const fc=document.getElementById("fc"),fs=document.getElementById("fs"),cv=fc.value,sv=fs.value;
+  fc.innerHTML=`<option value="">${t("allc")}</option>`+D.categories.map(c=>`<option value="${c.id}">${esc(c.label[L])}</option>`).join("");
+  fs.innerHTML=`<option value="">${t("alls")}</option>`+["CRITICAL","HIGH","MEDIUM","LOW","INFO"].map(s=>`<option>${s}</option>`).join("");
+  fc.value=cv;fs.value=sv;document.getElementById("q").placeholder=t("search");
+}
+function setSort(k){sortDir = sortKey===k ? -sortDir : -1; sortKey=k; drawTable();}
+function drawTable(){
+  const q=document.getElementById("q").value.toLowerCase(),fc=document.getElementById("fc").value,fs=document.getElementById("fs").value;
+  let rows=D.weaknesses.filter(w=>(!q||w.name.toLowerCase().includes(q))&&(!fc||w.category===fc)&&(!fs||w.severity===fs));
+  const val={risk:w=>w.risk*10+w.weight,name:w=>w.name,cat:w=>cl(w.category),sev:w=>w.weight,count:w=>w.count,delta:w=>w.delta??-1e9,eff:w=>w.effort};
+  rows.sort((a,b)=>{const x=val[sortKey](a),y=val[sortKey](b);return (x>y?1:x<y?-1:0)*sortDir;});
+  const max=Math.max(...D.weaknesses.map(w=>w.count),1);
+  const h=(k,l,c="")=>`<th class="${c}" onclick="setSort('${k}')">${t(l)}${sortKey===k?(sortDir<0?' ▾':' ▴'):''}</th>`;
+  document.getElementById("wt").innerHTML=`<tr>${h("name","w_name")}${h("cat","w_cat")}${h("sev","w_sev")}${h("count","w_cnt","num")}<th></th>${h("risk","w_risk")}${h("delta","w_d","num")}${h("eff","w_eff")}</tr>`+
+   rows.map(w=>`<tr class="wk" data-w="${esc(w.name)}" onclick="openDetail(this.dataset.w)"><td>${esc(w.name)}${w.is_new?` <span class="pill s-MEDIUM">${t("w_new")}</span>`:""}${w.concentrated?`<div class="flag">${t("conc")}</div>`:""}</td>
+    <td class="note">${cl(w.category)}</td><td><span class="pill s-${w.severity}">${w.severity}</span></td>
+    <td class="num">${fmt(w.count)}</td><td style="width:14%"><div class="bar" style="--c:${D.cat_colors[w.category]};width:${Math.max(1,100*w.count/max)}%"></div></td><td>${gradeChip(w)}</td>
+    <td class="num">${w.delta==null?"–":`<span class="${w.delta>0?'up':w.delta<0?'down':''}">${w.delta>0?'+':''}${fmt(w.delta)}</span>`}</td>
+    <td class="note">${T[L].eff[w.effort]}</td></tr>`).join("");
+  document.getElementById("closed").innerHTML=D.closed.length?`<h2 style="font-size:13px">${t("closedh")}</h2><ul class="note">${D.closed.map(c=>`<li>${esc(c.name)} (${fmt(c.prev)})</li>`).join("")}</ul>`:"";
+}
+const kfmt=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e4?Math.round(n/1e3)+"k":n>=1e3?(n/1e3).toFixed(1)+"k":String(n);
+function tipOf(w){return w.grade?t("tip").replace("{c}",fmt(w.count)).replace("{w}",w.weight).replace("{s}",w.severity).replace("{r}",fmt(w.risk))
+  .replace("{p}",w.share).replace("{k}",w.rank).replace("{g}",w.grade):"";}
+function gradeChip(w){return w.grade?`<span class="gr g-${w.grade}" title="${esc(tipOf(w))}"><b>${w.grade}</b><span>${kfmt(w.risk)}</span></span>`:`<span class="gr"><span>–</span></span>`;}
+function drawLegend(){
+  const gc=D.grade_counts||{};
+  document.getElementById("legend").innerHTML=`<span><code>${t("lg_f")}</code> ${t("lg_w")}</span><span>${t("lg_g")}</span>`+
+   ["A","B","C","D"].map(g=>`<span class="gr g-${g}"><b>${g}</b>${t("lg_"+g)} (${gc[g]||0})</span>`).join("");
+}
+let curW=null, allOpen=false, idSort="aes", idDir=-1, openRow=null, stFilter="";
+const WI={}; D.weaknesses.forEach((w,i)=>WI[w.name]=i);
+function catOf(id){return D.categories.find(c=>c.id===id);}
+function toggleAllCards(){allOpen=!allOpen;drawCats();syncBtns();}
+function syncBtns(){
+  document.getElementById("b-exp").textContent=allOpen?t("colall"):t("expall");
+  const open=document.body.classList.contains("dopen"), b=document.getElementById("b-det");
+  b.textContent=open?t("hided"):t("showd"); b.classList.toggle("on",open);
+}
+function toggleDrawer(){ document.body.classList.contains("dopen")?closeDrawer():openDetail(curW||firstW()); }
+function firstW(){const c=D.categories[0];return c&&c.top[0]?c.top[0].name:D.weaknesses[0].name;}
+function closeDrawer(){document.body.classList.remove("dopen");document.getElementById("dr").setAttribute("aria-hidden","true");syncBtns();}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer();});
+function markSel(){document.querySelectorAll(".wk").forEach(e=>e.classList.toggle("sel",e.dataset.w===curW));}
+function openDetail(name){
+  curW=name; openRow=null; stFilter=""; markSel(); renderDetail();
+  document.body.classList.add("dopen");document.getElementById("dr").setAttribute("aria-hidden","false");
+  document.getElementById("dbody").scrollTop=0; syncBtns();
+}
+function idRows(){
+  const det=D.details[curW]; if(!det) return [];
+  const seen={}; const out=[];
+  det.rows.forEach(([ai,st,first,last,fid,flag])=>{
+    if(seen[ai]!==undefined){ const o=out[seen[ai]]; if(o.st==="FIXED"&&st!=="FIXED"){Object.assign(o,{st,first,last,fid,flag});} return; }
+    seen[ai]=out.length;
+    const a=D.assets[ai]; const oth=(D.asset_weak[ai]||[]).filter(i=>i!==WI[curW]);
+    out.push({ai,name:a[0],cls:a[1],aes:a[2],acr:a[3],st,first:first||"",last:last||"",fid:fid||"",flag:flag||"",oth}); });
+  return out;
+}
+function renderDetail(){
+  const w=D.weaknesses[WI[curW]]; if(!w) return;
+  const c=catOf(w.category)||{label:D.cat_labels[w.category],why:{en:"",pt:""},fix:D.cat_fix[w.category],color:"#9AA0A3"};
+  document.getElementById("dmeta").innerHTML=`<span class="note"><i class="dot" style="background:${c.color}"></i>${esc(c.label[L])}</span>`;
+  document.getElementById("dname").textContent=w.name;
+  document.getElementById("dpills").innerHTML=`<span class="pill s-${w.severity}">${w.severity}</span> <span class="badge">${T[L].eff[w.effort]}</span>`+
+    (w.is_new?` <span class="pill s-MEDIUM">${t("w_new")}</span>`:"")+(w.grade?` &nbsp;${gradeChip(w)} <span class="note">#${w.rank} · ${w.share}% ${t("ofTotal")}</span><div class="note" style="margin-top:6px">${esc(tipOf(w))}</div>`:"");
+  const det=D.details[w.name], allRows=idRows(), rows=allRows.filter(r=>r.st!=="FIXED");
+  const acr9=rows.filter(r=>(r.acr||0)>=9).length, aes=rows.map(r=>r.aes).filter(v=>v>0), mx=aes.length?Math.max(...aes):null,
+        avg=aes.length?Math.round(aes.reduce((a,b)=>a+b,0)/aes.length):null, res=det?rows.filter(r=>r.st==="RESURFACED").length:null, fixedN=det?allRows.length-rows.length:0;
+  const dl=w.delta==null?"":`<div class="d" style="font-size:11px;color:var(--mute)">${t("d_prev")}: ${fmt(w.prev)} (<span class="${w.delta>0?'up':w.delta<0?'down':''}">${w.delta>0?'+':''}${fmt(w.delta)}</span>)</div>`;
+  const cls={}; rows.forEach(r=>cls[r.cls||"?"]=(cls[r.cls||"?"]||0)+1);
+  let h=`<div class="mini">
+    <div><span>${t("d_find")}</span><b>${fmt(w.count)}</b>${dl}</div>
+    <div><span>${t("d_ids")}</span><b>${det?fmt(rows.length):"–"}</b></div>
+    <div><span>${t("d_acr")}</span><b>${det?fmt(acr9):"–"}</b></div>
+    <div><span>${t("d_aes")}</span><b>${mx==null?"–":mx+" / "+avg}</b></div></div>`;
+  if(w.concentrated) h+=`<div class="box" style="border-color:var(--green)">${t("d_conc")}</div>`;
+  if(c.why&&c.why[L]) h+=`<div class="box"><h4>${t("d_why")}</h4>${esc(c.why[L])}</div>`;
+  h+=`<div class="box"><h4>${t("d_fix")}</h4>${esc((c.fix||{})[L]||"")}</div>`;
+  if(!det){ h+=`<div class="box">${t("d_none")}</div>`; document.getElementById("dbody").innerHTML=h; return; }
+  h+=`<div class="box"><h4>${t("d_cls")}</h4><div class="chips">${Object.entries(cls).map(([k,v])=>`<span class="chip st">${esc(k.toLowerCase())} · ${v}</span>`).join("")}${res?`<span class="chip st st-RESURFACED">RESURFACED · ${res}</span>`:""}${fixedN?`<span class="chip st" style="color:var(--green)">${t("d_fixedn")} · ${fixedN}</span>`:""}</div></div>`;
+  h+=`<div class="sechead" style="margin:16px 0 8px"><h4 style="margin:0;color:var(--acc);text-transform:uppercase;font-size:12px;letter-spacing:.6px">${t("d_list")}</h4>
+      <div style="display:flex;gap:8px"><input id="idq" placeholder="${t("d_filter")}" oninput="drawIdTable()" style="width:190px"><button class="btn" onclick="exportCsv()">${t("d_csv")}</button></div></div>
+      <div class="note" style="margin-bottom:6px">${det.sampled<w.count?t("d_sample").replace("{s}",fmt(det.sampled)).replace("{t}",fmt(w.count)):t("d_all").replace("{t}",fmt(w.count))}</div>
+      <div class="note" style="margin-bottom:8px">${t("d_seen_note")}${D.tracking&&D.tracking.baseline?" "+t("d_baseline"):""}</div>
+      <div class="stf" id="stf"></div>
+      <table id="idtab"></table>`;
+  document.getElementById("dbody").innerHTML=h; drawIdTable();
+}
+function sortIds(k){idDir=idSort===k?-idDir:-1;idSort=k;drawIdTable();}
+function drawIdTable(){
+  const q=(document.getElementById("idq")||{value:""}).value.toLowerCase();
+  const all=idRows(); const cnt={}; all.forEach(r=>cnt[r.st]=(cnt[r.st]||0)+1);
+  document.getElementById("stf").innerHTML=[["",t("d_all_st"),all.length],...["ACTIVE","RESURFACED","FIXED"].filter(s=>cnt[s]).map(s=>[s,s,cnt[s]])]
+    .map(([k,l,n])=>`<span class="chip${stFilter===k?' on':''}" onclick="stFilter='${k}';drawIdTable()">${l} · ${n}</span>`).join("");
+  let rows=all.filter(r=>(!q||r.name.toLowerCase().includes(q))&&(!stFilter||r.st===stFilter));
+  const v={name:r=>r.name.toLowerCase(),cls:r=>r.cls,aes:r=>r.aes,acr:r=>r.acr||0,st:r=>r.st,first:r=>r.first,last:r=>r.last,oth:r=>r.oth.length};
+  rows.sort((a,b)=>{const x=v[idSort](a),y=v[idSort](b);return (x>y?1:x<y?-1:0)*idDir;});
+  const h=(k,l,c="")=>`<th class="${c}" onclick="sortIds('${k}')">${t(l)}${idSort===k?(idDir<0?' ▾':' ▴'):''}</th>`;
+  document.getElementById("idtab").innerHTML=`<tr>${h("name","name")}${h("cls","cls")}${h("aes","aes","num")}${h("acr","acr","num")}${h("st","d_status")}${h("first","d_first")}${h("last","d_last")}${h("oth","d_other","num")}</tr>`+
+   rows.map(r=>`<tr class="idr${r.st==='FIXED'?' isfixed':''}" title="${esc(openDays(r))}" onclick="openRow=openRow===${r.ai}?null:${r.ai};drawIdTable()">
+     <td>${esc(r.name)}</td><td class="note">${esc((r.cls||"").toLowerCase())}</td>
+     <td class="num"><b style="color:${r.aes>=800?'var(--red)':r.aes>=650?'var(--orange)':'var(--ink)'}">${r.aes||"–"}</b></td>
+     <td class="num">${r.acr??"–"}</td><td><span class="sp sp-${r.st}">${r.st}</span>${r.flag?`<span class="fl fl-${r.flag}">${t("fl_"+r.flag)}</span>`:""}</td>
+     <td class="dt">${r.first||"–"}</td><td class="dt">${r.last||"–"}</td>
+     <td class="num">${r.oth.length?`<b>${r.oth.length}</b> ${openRow===r.ai?'▾':'▸'}`:"0"}</td></tr>`+
+     (openRow===r.ai?`<tr class="idx"><td colspan="8"><div class="note">${t("d_otherh")}</div><div class="chips">${r.oth.length?r.oth.map(i=>{const o=D.weaknesses[i];return `<span class="chip" onclick="event.stopPropagation();openDetail(D.weaknesses[${i}].name)"><i class="dot" style="background:${SEVC[o.severity]}"></i>${esc(o.name)}</span>`;}).join(""):`<span class="note">${t("d_noneo")}</span>`}</div></td></tr>`:"")).join("");
+}
+function openDays(r){ if(!r.first) return ""; const end=r.st==="FIXED"?new Date(r.last):new Date(D.meta.run_at.slice(0,10));
+  const d=Math.max(0,Math.round((end-new Date(r.first))/864e5)); return t("d_open_days").replace("{d}",d); }
+function exportCsv(){
+  const rows=idRows(), q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';
+  const lines=[["weakness","identity","class","aes","acr","status","first_seen_tracked","last_seen_tracked","finding_id","flag","other_weaknesses"].join(",")].concat(
+    rows.map(r=>[curW,r.name,r.cls,r.aes,r.acr,r.st,r.first,r.last,r.fid,r.flag,r.oth.map(i=>D.weaknesses[i].name).join(" | ")].map(q).join(",")));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));
+  a.download=("identities_"+curW.replace(/[^a-z0-9]+/gi,"_")+".csv").toLowerCase();document.body.appendChild(a);a.click();a.remove();
+}
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  document.getElementById("b-en").classList.toggle("on",l==="en");document.getElementById("b-pt").classList.toggle("on",l==="pt");
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  const m=D.meta;
+  document.getElementById("sub").textContent=[m.tenant,m.scope,(l==="pt"?"Executado em ":"Run at ")+m.run_at.replace("T"," ").slice(0,16)+" UTC"].filter(Boolean).join(" · ");
+  document.getElementById("method").innerHTML=t("m").map(x=>`<li>${esc(x)}</li>`).join("");
+  drawKpis();drawTier0();drawLegend();drawCats();drawQW();drawIds();drawTrend();fillFilters();drawTable();syncBtns();markSel();if(curW&&document.body.classList.contains('dopen'))renderDetail();
+}
+setLang(L);
+</script>
+</body>
+</html>

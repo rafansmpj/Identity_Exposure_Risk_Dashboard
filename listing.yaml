@@ -1,0 +1,37 @@
+name: "Identity Exposure Risk Dashboard"
+author: "Rafael Mello - Tenable Senior Security Engineer"
+description: >
+  Builds a standalone, interactive Identity Exposure (Active Directory + Entra ID) risk dashboard live from Tenable One
+  through the Tenable MCP. An exclusion-chain method gives an exact count for every weakness type, run per severity on
+  large tenants. A Tier 0 / control-plane panel (AdminSDHolder, domain root, DC containers, GPO files) comes first,
+  then attack-technique groups (Kerberos & delegation, ACL abuse, credentials, stale accounts, privileged sprawl,
+  Entra ID). Every weakness gets a weighted risk score (findings x severity weight), its share of total risk, an
+  overall rank and an A-D grade, plus fix guidance. Click any weakness to see the affected identities with AES, ACR,
+  current status (Active, Resurfaced, Fixed), first and last seen, and the other weaknesses each identity has, with
+  CSV export. Also ships quick wins ranked by risk per effort, top risky identities and a new vs. fixed trend. A
+  ledger tracks every sampled finding by ID across runs, so follow-ups show what was fixed, what resurfaced and what
+  is new. Read-only. English and Portuguese.
+version: "1.0.0"
+license: "MIT"
+type: "skill"
+tier: "unreviewed"
+tags:
+  - "tenable-one"
+  - "identity-exposure"
+  - "active-directory"
+  - "entra-id"
+  - "exposure-management"
+  - "tier-0"
+  - "kerberos"
+  - "privileged-access"
+  - "identity-hygiene"
+  - "quick-wins"
+  - "remediation-tracking"
+  - "executive-dashboard"
+  - "ciso"
+  - "claude-code"
+framework: "Claude Code SKILL"
+integrations:
+  - "Tenable"
+  - "Anthropic"
+date_added: 2026-12-10

@@ -1,0 +1,329 @@
+{
+  "_comment": "Category rules are matched in order against the lower-cased weakness name; the first category whose keywords match wins. Edit keywords here to re-map weaknesses without touching the script.",
+  "severity_weight": {
+    "CRITICAL": 10,
+    "HIGH": 7,
+    "MEDIUM": 4,
+    "LOW": 1,
+    "INFO": 0
+  },
+  "categories": [
+    {
+      "id": "tier0",
+      "color": "#FF4B4B",
+      "keywords": [
+        "adminsdholder",
+        "dc container",
+        "root partition",
+        "gpo",
+        "domain controller",
+        "krbtgt",
+        "dcsync",
+        "schema",
+        "domain root",
+        "configuration partition",
+        "trust"
+      ],
+      "label": {
+        "en": "Tier 0 / control plane",
+        "pt": "Tier 0 / plano de controle"
+      },
+      "why": {
+        "en": "Weaknesses on the objects that govern the whole domain. One of these is enough for domain takeover, so they come first regardless of count.",
+        "pt": "Weaknesses nos objetos que governam o domínio inteiro. Uma só basta para domain takeover, então vêm primeiro independentemente do volume."
+      },
+      "fix": {
+        "en": "Review and reset ACLs on AdminSDHolder, the domain root, DC containers and GPO files to the documented baseline; restrict GPO edit rights to Tier 0 admins; validate with a re-scan in Identity Exposure.",
+        "pt": "Revisar e restaurar ACLs de AdminSDHolder, raiz do domínio, containers de DC e arquivos de GPO para o baseline; restringir edição de GPO a admins Tier 0; validar com nova análise no Identity Exposure."
+      }
+    },
+    {
+      "id": "entra",
+      "color": "#4EA5FF",
+      "keywords": [
+        "application",
+        "tenant",
+        "consent",
+        "mfa",
+        "conditional access",
+        "guest",
+        "authentication method",
+        "entra",
+        "azure",
+        "service principal",
+        "multi-tenant",
+        "security defaults",
+        "first-party",
+        "credential on app",
+        "delegated permissions",
+        "managed devices",
+        "risky",
+        "legacy authentication",
+        "m365",
+        "sign-in",
+        "password protection",
+        "join devices",
+        "unverified domain",
+        "api token"
+      ],
+      "label": {
+        "en": "Entra ID / cloud identity",
+        "pt": "Entra ID / identidade em nuvem"
+      },
+      "why": {
+        "en": "Tenant-level settings and application permissions in Entra ID. Usually few findings, but each one applies to the whole tenant.",
+        "pt": "Configurações de tenant e permissões de aplicações no Entra ID. Normalmente poucos findings, mas cada um vale para o tenant inteiro."
+      },
+      "fix": {
+        "en": "Enforce MFA for privileged roles, enable the admin consent workflow, block standard users from registering apps, and review applications holding dangerous Graph permissions.",
+        "pt": "Exigir MFA para roles privilegiadas, habilitar admin consent workflow, bloquear registro de apps por usuários comuns e revisar aplicações com permissões perigosas no Graph."
+      }
+    },
+    {
+      "id": "stale",
+      "color": "#BB8FF2",
+      "keywords": [
+        "dormant",
+        "never used",
+        "inactive",
+        "stale",
+        "never expire",
+        "expire",
+        "unused",
+        "disabled"
+      ],
+      "label": {
+        "en": "Stale & dormant accounts",
+        "pt": "Contas inativas e sem uso"
+      },
+      "why": {
+        "en": "Accounts nobody watches. They are ideal for persistence and password spraying, and they are the cheapest category to clean up.",
+        "pt": "Contas que ninguém monitora. Ideais para persistência e password spraying, e a categoria mais barata de limpar."
+      },
+      "fix": {
+        "en": "Disable accounts never used or dormant beyond your policy window (e.g. 90 days), move them to a quarantine OU, delete after a grace period. Start with dormant privileged users.",
+        "pt": "Desabilitar contas nunca usadas ou inativas além da janela da política (ex.: 90 dias), mover para OU de quarentena e excluir após o período de carência. Começar pelos usuários privilegiados inativos."
+      }
+    },
+    {
+      "id": "kerberos",
+      "color": "#FF8837",
+      "keywords": [
+        "kerberos",
+        "delegation",
+        "spn",
+        "pre-auth",
+        "preauth",
+        "roast",
+        "des ",
+        "rc4",
+        "silver",
+        "golden"
+      ],
+      "label": {
+        "en": "Kerberos & delegation",
+        "pt": "Kerberos e delegação"
+      },
+      "why": {
+        "en": "AS-REP roasting, Kerberoasting and delegation abuse let an attacker crack or impersonate accounts offline, with no noise on the network.",
+        "pt": "AS-REP roasting, Kerberoasting e abuso de delegação permitem quebrar ou personificar contas offline, sem ruído na rede."
+      },
+      "fix": {
+        "en": "Re-enable Kerberos pre-authentication, mark privileged accounts 'sensitive and cannot be delegated' or add them to Protected Users, remove unconstrained delegation, and use long random passwords or gMSA for SPN accounts.",
+        "pt": "Reativar a pré-autenticação Kerberos, marcar contas privilegiadas como 'sensitive and cannot be delegated' ou incluí-las em Protected Users, remover delegação irrestrita e usar senhas longas ou gMSA em contas com SPN."
+      }
+    },
+    {
+      "id": "acl",
+      "color": "#71FFC6",
+      "keywords": [
+        "permission",
+        "acl",
+        "owner",
+        "can be joined",
+        "write",
+        "control",
+        "rights",
+        "access"
+      ],
+      "label": {
+        "en": "Permissions / ACL abuse",
+        "pt": "Permissões / abuso de ACL"
+      },
+      "why": {
+        "en": "Over-broad rights on user, group and computer objects. These are the edges attackers chain into privilege escalation paths.",
+        "pt": "Direitos excessivos sobre objetos de usuário, grupo e computador. São as arestas que o atacante encadeia em caminhos de escalação."
+      },
+      "fix": {
+        "en": "Remove non-default ACEs (GenericAll, WriteDACL, WriteOwner, ResetPassword) granted to broad groups, set ms-DS-MachineAccountQuota to 0, and delegate object rights only to named admin groups.",
+        "pt": "Remover ACEs não-padrão (GenericAll, WriteDACL, WriteOwner, ResetPassword) concedidas a grupos amplos, definir ms-DS-MachineAccountQuota como 0 e delegar direitos apenas a grupos de admin nomeados."
+      }
+    },
+    {
+      "id": "credential",
+      "color": "#E7FF00",
+      "keywords": [
+        "password",
+        "laps",
+        "credential",
+        "hash",
+        "ntlm",
+        "lm ",
+        "reversible",
+        "clear-text",
+        "cleartext"
+      ],
+      "label": {
+        "en": "Credentials & passwords",
+        "pt": "Credenciais e senhas"
+      },
+      "why": {
+        "en": "Blank, weak, breached or never-rotated passwords and weak policies. The most direct path to initial access and lateral movement.",
+        "pt": "Senhas em branco, fracas, vazadas ou nunca trocadas e políticas fracas. O caminho mais direto para acesso inicial e movimento lateral."
+      },
+      "fix": {
+        "en": "Clear PASSWD_NOTREQD, force reset of weak/breached passwords, raise the minimum length and add a banned-password list via the domain policy or a fine-grained password policy, and deploy LAPS for local admins.",
+        "pt": "Remover PASSWD_NOTREQD, forçar troca de senhas fracas/vazadas, aumentar o tamanho mínimo e adicionar lista de senhas proibidas via política de domínio ou fine-grained password policy, e implantar LAPS para admins locais."
+      }
+    },
+    {
+      "id": "privilege",
+      "color": "#FF8837",
+      "keywords": [
+        "privileged",
+        "administrator",
+        "admin",
+        "too many",
+        "operators",
+        "sid history",
+        "primary group"
+      ],
+      "label": {
+        "en": "Privileged access sprawl",
+        "pt": "Excesso de acesso privilegiado"
+      },
+      "why": {
+        "en": "Too many accounts in privileged groups, and admins used like normal users. Every extra member is another account an attacker can take over to own the domain.",
+        "pt": "Contas demais em grupos privilegiados e admins usados como usuários comuns. Cada membro a mais é mais uma conta que o atacante pode tomar para dominar o domínio."
+      },
+      "fix": {
+        "en": "Shrink Domain/Enterprise/Schema Admins and built-in operator groups to named, justified members; split admin and daily-use accounts; stop using the default Administrator; clean SID History.",
+        "pt": "Reduzir Domain/Enterprise/Schema Admins e grupos de operadores aos membros nomeados e justificados; separar contas de admin e de uso diário; parar de usar o Administrator padrão; limpar SID History."
+      }
+    },
+    {
+      "id": "other",
+      "color": "#9AA0A3",
+      "keywords": [],
+      "label": {
+        "en": "Other configuration",
+        "pt": "Outras configurações"
+      },
+      "why": {
+        "en": "Weaknesses not matched by the rules above. Review them and add keywords to catalog.json if they belong to a category.",
+        "pt": "Weaknesses não mapeadas pelas regras acima. Revise e adicione palavras-chave ao catalog.json se pertencerem a uma categoria."
+      },
+      "fix": {
+        "en": "Open the weakness in Identity Exposure for its specific guidance.",
+        "pt": "Abrir a weakness no Identity Exposure para a orientação específica."
+      }
+    }
+  ],
+  "effort_rules": {
+    "_comment": "First matching keyword sets effort (1 = low, 2 = medium, 3 = high). Default 2. Low effort means one setting, one script or one policy closes it.",
+    "rules": [
+      [
+        "never used",
+        1
+      ],
+      [
+        "dormant",
+        1
+      ],
+      [
+        "pre-authentication",
+        1
+      ],
+      [
+        "blank password",
+        1
+      ],
+      [
+        "password policy",
+        1
+      ],
+      [
+        "consent",
+        1
+      ],
+      [
+        "register applications",
+        1
+      ],
+      [
+        "can be joined",
+        1
+      ],
+      [
+        "default administrator",
+        1
+      ],
+      [
+        "not protected against delegation",
+        1
+      ],
+      [
+        "mfa",
+        1
+      ],
+      [
+        "never expire",
+        1
+      ],
+      [
+        "too many privileged",
+        2
+      ],
+      [
+        "unsafe permissions",
+        2
+      ],
+      [
+        "weak password",
+        2
+      ],
+      [
+        "breached password",
+        2
+      ],
+      [
+        "dangerous application",
+        2
+      ],
+      [
+        "delegation",
+        2
+      ],
+      [
+        "sid history",
+        2
+      ],
+      [
+        "adminsdholder",
+        3
+      ],
+      [
+        "gpo",
+        3
+      ],
+      [
+        "root partition",
+        3
+      ],
+      [
+        "dc container",
+        3
+      ]
+    ]
+  }
+}
