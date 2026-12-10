@@ -97,10 +97,10 @@ The dashboard will flag the part that wasn't inventoried.
   "remaining_after_chain": 0,
   "concentration": {"Too many privileged accounts": {"distinct_assets_in_sample": 5, "sample": 200}},
   "identity_assets": {"total": 12598, "ACCOUNT": 0, "IDENTITY": 0, "GROUP": 0, "acr9plus": 6008},
-  "top_identities": [{"id": "…", "name": "Mammie Trezvant", "class": "ACCOUNT", "aes": 867, "acr": 10}],
+  "top_identities": [{"id": "…", "name": "Jane Doe", "class": "ACCOUNT", "aes": 867, "acr": 10}],
   "tier0_objects": [{"name": "Unsafe permissions on AdminSDHolder", "severity": "CRITICAL", "asset_id": "…", "asset_name": "corp.local"}],
   "affected": {"Kerberos pre-authentication misconfiguration": {"limit": 30, "findings": [["07b4a535-…", "ACTIVE"]]}},
-  "assets": {"07b4a535-…": {"name": "Norbert Mendyka", "class": "ACCOUNT", "aes": 215, "acr": 2}}
+  "assets": {"07b4a535-…": {"name": "John Smith", "class": "ACCOUNT", "aes": 215, "acr": 2}}
 }
 ```
 

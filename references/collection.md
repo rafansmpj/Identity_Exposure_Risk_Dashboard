@@ -144,7 +144,7 @@ Record in collection.json:
   "Kerberos pre-authentication misconfiguration": {"limit": 30, "findings": [["07b4a535-… (asset)", "ACTIVE", "62fd2dd9-… (finding id)"], ["765281e6-…", "RESURFACED", "ae16ed38-…"]]}
 },
 "assets": {
-  "07b4a535-…": {"name": "Norbert Mendyka", "class": "ACCOUNT", "aes": 215, "acr": 2}
+  "07b4a535-…": {"name": "John Smith", "class": "ACCOUNT", "aes": 215, "acr": 2}
 }
 ```
 
