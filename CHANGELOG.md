@@ -24,6 +24,8 @@ Use `python scripts/bump_version.py <major|minor|patch> "summary"` to bump all t
 ## [Unreleased]
 
 ### Added
+- README "Sample Report" section with six screenshots of a real run (`docs/samples/`); identity, object and
+  domain names blurred.
 ### Changed
 ### Fixed
 

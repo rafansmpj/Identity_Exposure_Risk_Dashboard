@@ -19,6 +19,34 @@ The skill turns Tenable One Identity Exposure findings into a ranked, clickable 
 
 Audience: CISO and security leadership, identity / AD teams, SOC, remediation owners, MSSP partners and Channel SEs.
 
+### Sample Report
+
+Screenshots from a real baseline run against a Tenable One demo tenant (41,384 open findings, 65 weakness types). Identity names, object names and domain names are blurred.
+
+**Overview: KPIs, severity mix and the Tier 0 / control-plane panel**
+
+![Overview: KPIs, severity mix and Tier 0 panel](docs/samples/01_overview.png)
+
+**Attack-technique groups, with the weighted-risk score, share of total risk, rank and A–D grade for each weakness**
+
+![Attack-technique groups with risk grades](docs/samples/02_attack_groups.png)
+
+**Quick wins ranked by risk closed per effort, and the top risky identities by AES / ACR**
+
+![Quick wins and top risky identities](docs/samples/03_quick_wins_identities.png)
+
+**Detail panel for one weakness: exact count, risk calculation, identity stats, why it matters and how to fix**
+
+![Weakness detail panel](docs/samples/04_detail_panel.png)
+
+**Affected identities with status and first / last seen; each row expands to the other weaknesses that identity has**
+
+![Affected identities with status, first/last seen and cross-reference](docs/samples/05_detail_identities.png)
+
+**Full weakness inventory: searchable and sortable, with risk grade, change since the last run and effort**
+
+![Full weakness inventory](docs/samples/06_inventory.png)
+
 ## Quick Start (5 minutes)
 
 ### 1. Prerequisites
@@ -114,6 +142,7 @@ Identity_Exposure_Risk_Dashboard/
 ├── references/               collection.md (MCP calls), catalog.json (weakness → group, fixes, effort)
 ├── scripts/                  build_dashboard.py, template.html, bump_version.py
 ├── tests/                    synthetic tenant + offline test
+├── docs/samples/             sample report screenshots (names blurred)
 └── tenable-identity-exposure-dashboard.skill   packaged skill for Claude Desktop
 ```
 
